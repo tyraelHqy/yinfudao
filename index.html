@@ -10,6 +10,11 @@
   <link rel="preload" as="image" href="./art/sea.webp">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/island.woff2">
   <link rel="stylesheet" href="./style.css">
+  <style>
+    .classroom-link{pointer-events:auto;display:flex;align-items:center;text-decoration:none;padding:0 1em;color:#123e65;background:linear-gradient(#fff7be,#ffc334);white-space:nowrap}
+    @media(max-width:700px){.classroom-link{position:absolute;left:4%;top:110%;padding:0 .85em;height:30px;font-size:14px}}
+    @media(max-height:535px) and (min-width:701px){.classroom-link{font-size:14px}}
+  </style>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -53,6 +58,7 @@
         </svg>
       </h1>
       <nav aria-label="探险工具">
+        <a class="hud classroom-link" href="./class/">五级课堂</a>
         <button data-do="log" class="counter" aria-label="星星收集进度"><svg class="star" aria-hidden="true"><use href="#star"/></svg><span id="count">0</span><small>/ 45</small></button>
         <button data-do="log" class="hud log" aria-label="航海日志"><span data-icon="book"></span><b>航海日志</b></button>
         <button data-do="sound" class="hud sound" aria-label="声音"></button>
