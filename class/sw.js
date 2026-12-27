@@ -1,5 +1,5 @@
-const version='island-gh-75bb148539f10b55'
-const urls=["art/academy.webp","art/boat.webp","art/bridge.webp","art/castle.webp","art/cat.webp","art/chest.webp","art/drum.webp","art/forest.webp","art/light.webp","art/sea.webp","assets/baloo-2-latin-800-normal-BNSnghNZ.woff2","assets/bravura-CBWYXOFh.woff2","assets/browser-CqDbEFy1.js","assets/index-C1HVVy86.css","assets/index-aM7fbJ3F.js","body.woff2","bold.woff2","display.woff2","icon-192.png","icon-512.png","index.html","island.webmanifest"].map(file=>new URL(file,self.registration.scope).href)
+const version='island-gh-a79a6f98c4ca6614'
+const urls=["art/academy.webp","art/boat.webp","art/bridge.webp","art/castle.webp","art/cat.webp","art/chest.webp","art/drum.webp","art/forest.webp","art/light.webp","art/sea.webp","assets/baloo-2-latin-800-normal-BNSnghNZ.woff2","assets/bravura-CBWYXOFh.woff2","assets/browser-CqDbEFy1.js","assets/index-BM708Y7E.css","assets/index-iI1upQhl.js","body.woff2","bold.woff2","display.woff2","icon-192.png","icon-512.png","index.html","island.webmanifest"].map(file=>new URL(file,self.registration.scope).href)
 const known=new Set(urls)
 const home=new URL('index.html',self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
