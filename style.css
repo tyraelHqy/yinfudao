@@ -13,7 +13,7 @@ svg{display:block;overflow:visible}
 svg.icon{height:1.25em;width:1.25em;flex-shrink:0}
 .defs{position:fixed;width:0;height:0}
 img{user-select:none;-webkit-user-drag:none}
-#map{height:100vh;height:100dvh;min-height:530px;position:relative;overflow:hidden;background:#50cee7 url('./art/sea.webp') center top/100% 100% no-repeat;isolation:isolate;container-type:size}
+#map{height:100vh;height:100dvh;min-height:530px;position:relative;overflow:hidden;background:#50cee7 url('./art/thumb-sea.webp') center top/100% 100% no-repeat;isolation:isolate;container-type:size}
 header,footer{position:absolute;z-index:3;display:flex;align-items:center;justify-content:space-between;width:100%;padding-inline:max(3%,env(safe-area-inset-left)) max(3%,env(safe-area-inset-right));pointer-events:none}
 header{top:max(1.8%,env(safe-area-inset-top))}
 header button,footer button{pointer-events:auto}
@@ -148,7 +148,7 @@ dialog h3{font-size:1.18rem}
 .rating{display:inline-flex;align-items:center;gap:1px}
 .star.empty{filter:grayscale(1);opacity:.29}
 .picker{padding:0}
-.scenery{height:150px;background:url('./art/sea.webp') center 36% / cover;display:flex;justify-content:center;align-items:flex-end}
+.scenery{height:150px;background:url('./art/thumb-sea.webp') center 36% / cover;display:flex;justify-content:center;align-items:flex-end}
 .scenery img{width:207px;position:relative;top:8px;filter:drop-shadow(0 5px 2px #06487533)}
 .sheet{padding:18px 26px 26px}
 .levels{flex-direction:column;gap:13px;margin:22px 0}
