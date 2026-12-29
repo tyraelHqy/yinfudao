@@ -1,4 +1,4 @@
-const version='island-gh-ff908096eee2659b'
+const version='island-gh-d07a93001b6ebdae'
 const absolute=file=>new URL(file,self.registration.scope).href
 const urls=["apple-icon.png","art/academy.webp","art/boat.webp","art/bridge.webp","art/castle.webp","art/cat.webp","art/chest.webp","art/drum.webp","art/forest.webp","art/landing-academy.webp","art/landing-cat.webp","art/landing-island.webp","art/landing-sea.webp","art/light.webp","art/sea.webp","assets/Book-BLtlDv53.js","assets/Book-Bvx8IhDm.css","assets/Map-mOgfpYOF.js","assets/Records-Ca6Rb7Uw.js","assets/Records-HFFpQum7.css","assets/Teaching-CZKOKW84.js","assets/Workspace-46EaN1oW.js","assets/Workspace-Cvcul-YH.css","assets/baloo-2-latin-800-normal-BNSnghNZ.woff2","assets/bravura-CBWYXOFh.woff2","assets/browser-CqDbEFy1.js","assets/index-DPaihhO0.js","assets/index-wKR7qlux.css","body.woff2","bold.woff2","display.woff2","favicon.png","icon-192.png","icon-512.png","index.html","island.webmanifest","score.html"].map(absolute)
 const first=["art/landing-cat.webp","art/landing-island.webp","art/landing-sea.webp","assets/index-DPaihhO0.js","assets/index-wKR7qlux.css","index.html"].map(absolute)
