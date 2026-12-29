@@ -1,9 +1,10 @@
-const version='island-gh-87beafb125b9358d'
+const version='island-gh-ff908096eee2659b'
 const absolute=file=>new URL(file,self.registration.scope).href
-const urls=["apple-icon.png","art/academy.webp","art/boat.webp","art/bridge.webp","art/castle.webp","art/cat.webp","art/chest.webp","art/drum.webp","art/forest.webp","art/landing-academy.webp","art/landing-cat.webp","art/landing-island.webp","art/landing-sea.webp","art/light.webp","art/sea.webp","assets/Book-Bvx8IhDm.css","assets/Book-DzrpKb-B.js","assets/Map-Boo88g2O.js","assets/Records-HFFpQum7.css","assets/Records-Q46uyrF5.js","assets/Teaching-DB2AeWFH.js","assets/Workspace-cN9EcrxP.css","assets/Workspace-zpheLbt2.js","assets/baloo-2-latin-800-normal-BNSnghNZ.woff2","assets/bravura-CBWYXOFh.woff2","assets/browser-CqDbEFy1.js","assets/index-DLylxRqm.js","assets/index-wKR7qlux.css","body.woff2","bold.woff2","display.woff2","favicon.png","icon-192.png","icon-512.png","index.html","island.webmanifest"].map(absolute)
-const first=["art/landing-cat.webp","art/landing-island.webp","art/landing-sea.webp","assets/index-DLylxRqm.js","assets/index-wKR7qlux.css","index.html"].map(absolute)
+const urls=["apple-icon.png","art/academy.webp","art/boat.webp","art/bridge.webp","art/castle.webp","art/cat.webp","art/chest.webp","art/drum.webp","art/forest.webp","art/landing-academy.webp","art/landing-cat.webp","art/landing-island.webp","art/landing-sea.webp","art/light.webp","art/sea.webp","assets/Book-BLtlDv53.js","assets/Book-Bvx8IhDm.css","assets/Map-mOgfpYOF.js","assets/Records-Ca6Rb7Uw.js","assets/Records-HFFpQum7.css","assets/Teaching-CZKOKW84.js","assets/Workspace-46EaN1oW.js","assets/Workspace-Cvcul-YH.css","assets/baloo-2-latin-800-normal-BNSnghNZ.woff2","assets/bravura-CBWYXOFh.woff2","assets/browser-CqDbEFy1.js","assets/index-DPaihhO0.js","assets/index-wKR7qlux.css","body.woff2","bold.woff2","display.woff2","favicon.png","icon-192.png","icon-512.png","index.html","island.webmanifest","score.html"].map(absolute)
+const first=["art/landing-cat.webp","art/landing-island.webp","art/landing-sea.webp","assets/index-DPaihhO0.js","assets/index-wKR7qlux.css","index.html"].map(absolute)
 const known=new Set(urls)
 const home=absolute('index.html')
+const entry=absolute('start.html')
 
 async function warm(files){
   const cache=await caches.open(version)
@@ -24,14 +25,14 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 // requesting offline use can still cache all illustrations and every activity.
 self.addEventListener('message',e=>{
   if(e.data!=='offline'&&e.data!=='study')return
-  const files=e.data==='offline'?urls:urls.filter(url=>/\/assets\/(Workspace-|browser-|bravura-|baloo-)|\/art\/(landing-academy|chest|cat|boat|sea)\.webp$/.test(url))
+  const files=e.data==='offline'?urls:urls.filter(url=>/\/(score\.html|favicon\.png)$|\/assets\/(Workspace-|browser-|bravura-|baloo-)|\/art\/(landing-academy|chest|cat|boat|sea)\.webp$/.test(url))
   e.waitUntil(warm(files).then(()=>e.ports[0]?.postMessage(true),()=>e.ports[0]?.postMessage(false)))
 })
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return
   const url=new URL(e.request.url)
   url.search='';url.hash=''
-  const key=url.href===self.registration.scope?home:url.href
+  const key=url.href===self.registration.scope||url.href===entry?home:url.href
   if(!known.has(key))return
   e.respondWith((async()=>{
     const cache=await caches.open(version)

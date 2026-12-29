@@ -56,21 +56,22 @@
 }
 
 .portal-share {
-  display:grid; grid-template-columns: minmax(122px,155px) 1fr; gap:10px 14px;
+  display:grid; grid-template-columns: minmax(196px,222px) minmax(0,1fr); gap:10px 14px;
   align-items:center; text-align:left; font:14px/1.4 var(--copy);
   border:1px solid #bdddf2; background:#edf8ff; border-radius:18px;
-  margin:12px auto; width:min(100%,450px); padding:12px;
+  margin:12px auto; width:min(100%,500px); padding:12px;
 }
-.portal-share img {width:100%;height:auto;border-radius:10px;user-select:auto;vertical-align:middle}
+.portal-share>a {display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;justify-self:center;background:white;border-radius:12px}
+.portal-share img {width:100%;width:round(down,100%,var(--qr-grid,1px));image-rendering:pixelated;height:auto;border-radius:10px;user-select:auto;vertical-align:middle}
 .portal-share>div {display:grid;gap:6px;min-width:0}
 .portal-share strong {font-size:16px}
 .portal-share input,.portal-share textarea {font:16px var(--copy);width:100%;min-width:0;padding:7px;border-radius:9px;border:1px solid #b6cee5;color:var(--ink)}
 .portal-share button {background:#ffcf37;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:10px;font-size:14px;min-height:39px;margin-bottom:3px}
 .portal-share small {font-size:12px;color:#455c77}
 .portal-share textarea {grid-column:1/-1}
-@media(max-width:480px) {
+@media(max-width:540px) {
   .portal-share {grid-template-columns:minmax(0,1fr);text-align:center}
-  .portal-share img {width:min(155px,100%)}
+  .portal-share>a {width:min(248px,100%)}
 }
   </style>
 </head>
@@ -116,7 +117,7 @@
         </svg>
       </h1>
       <nav aria-label="探险工具">
-        <a class="hud classroom-link" href="./class/">五级课堂</a>
+        <a class="hud classroom-link" href="./class/start.html">五级课堂</a>
         <button data-do="log" class="counter" aria-label="星星收集进度"><svg class="star" aria-hidden="true"><use href="#star"/></svg><span id="count">0</span><small>/ 45</small></button>
         <button data-do="log" class="hud log" aria-label="航海日志"><span data-icon="book"></span><b>航海日志</b></button>
         <button data-do="sound" class="hud sound" aria-label="声音"></button>
